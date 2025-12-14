@@ -1,0 +1,109 @@
+allprojects {
+    buildscript {
+        ext.kotlin_version = '1.9.0'
+        repositories {**ARTIFACTORYREPOSITORY**
+            google()
+            jcenter()
+        }
+
+        dependencies {
+            // If you are changing the Android Gradle Plugin version, make sure it is compatible with the Gradle version preinstalled with Unity
+            // See which Gradle version is preinstalled with Unity here https://docs.unity3d.com/Manual/android-gradle-overview.html
+            // See official Gradle and Android Gradle Plugin compatibility table here https://developer.android.com/studio/releases/gradle-plugin#updating-gradle
+            // To specify a custom Gradle version in Unity, go do "Preferences > External Tools", uncheck "Gradle Installed with Unity (recommended)" and specify a path to a custom Gradle version
+            classpath 'com.android.tools.build:gradle:4.2.2'
+            classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+            **BUILD_SCRIPT_DEPS**
+        }
+    }
+
+    repositories {**ARTIFACTORYREPOSITORY**
+        google()
+        jcenter()
+        mavenLocal()
+        maven {
+            url = uri('http://10.0.168.46:8081/repository/maven-releases')
+            allowInsecureProtocol = true
+            credentials {
+                username = 'vista'
+                password = 'vista360'
+            }
+        }
+        maven {
+            url 'https://repo.osgeo.org/repository/release/'
+        }
+        maven {
+            url = uri('http://10.0.168.46:8081/repository/maven-snapshots')
+            allowInsecureProtocol = true
+            credentials {
+                username = 'vista'
+                password = 'vista360'
+            }
+        }
+        maven {
+            url = uri('http://10.0.168.46:8081/repository/maven-user')
+            allowInsecureProtocol = true
+            credentials {
+                username = 'vista'
+                password = 'vista360'
+            }
+        }
+        maven {
+            url = uri('http://10.0.168.46:8081/repository/maven-daily')
+            allowInsecureProtocol = true
+            credentials {
+                username = 'vista'
+                password = 'vista360'
+            }
+        }
+        maven {
+            url = uri('http://10.0.168.46:8081/repository/maven-u0')
+            allowInsecureProtocol = true
+            credentials {
+                username = 'vista'
+                password = 'vista360'
+            }
+        }
+
+//         maven {
+//             url 'https://api.mapbox.com/downloads/v2/releases/maven'
+//         }
+        maven {
+            url = uri("https://api.mapbox.com/downloads/v2/releases/maven")
+            authentication { basic(BasicAuthentication) }
+            credentials {
+                username = "mapbox"
+                password = "sk.eyJ1IjoiaW5zdGEzNjAiLCJhIjoiY21lM29iN21xMGFiNDJqc2Noem13NWcyZyJ9.j70ez53EA2ZWCQXFIloSWQ"
+            }
+        }
+        flatDir {
+            dirs "${project(':unityLibrary').projectDir}/libs"
+        }
+    }
+    configurations.all {
+        resolutionStrategy {
+            eachDependency { details ->
+                if (details.requested.group == 'org.jetbrains.kotlin') {
+                    details.useVersion '1.9.0'  // 强制使用 Kotlin 1.9.0
+                }
+            }
+        }
+        // resolutionStrategy.cacheDynamicVersionsFor 1, 'minutes'
+    }  
+}
+
+// buildscript {
+//         ext.kotlin_version = '1.9.0'  // 强制使用 Kotlin 1.9.0
+        
+//         repositories {
+//             google()
+//             mavenCentral()
+//         }
+//         dependencies {
+//             classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+//         }
+//     } 
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

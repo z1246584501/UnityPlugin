@@ -1,0 +1,79 @@
+apply plugin: 'com.android.library'
+**APPLY_PLUGINS**
+
+// 从gradle.properties读取版本号，如果不存在则使用默认值
+ext {
+    mapLibVersion = project.hasProperty('mapLibraryVersion') ? mapLibraryVersion : '+'
+    dgsPlayerVersion = project.hasProperty('dgsPlayerVersion') ? dgsPlayerVersion : '+'
+    droneStreamVersion = project.hasProperty('droneStreamRenderVersion') ? droneStreamRenderVersion : '+'
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0"
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.0'
+    implementation ('com.google.android.material:material:1.6.0'){
+        force = true
+    }
+    implementation 'androidx.core:core-ktx:1.1.0'
+    implementation "androidx.arch.core:core-runtime:2.1.0"
+    implementation "androidx.arch.core:core-common:2.1.0"
+    if(project.hasProperty('enableUpdateMap') && enableUpdateMap.toBoolean()){
+        implementation ("com.av360.map:maplibrary:${mapLibVersion}"){
+            changing = true
+        }
+    }
+    if(project.hasProperty('enableUpdateBMG') && enableUpdateBMG.toBoolean()){
+        implementation ("com.insta360:DGSPlayer:${dgsPlayerVersion}"){
+            changing = true
+        }
+    }
+//     if(project.hasProperty('enableUpdateRender') && enableUpdateRender.toBoolean()){
+//         implementation ("com.insta360:DroneStreamRender:${droneStreamVersion}"){
+//             changing = true
+//         }
+//     }
+
+**DEPS**}
+
+android {
+    compileSdkVersion **APIVERSION**
+    buildToolsVersion '**BUILDTOOLS**'
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        minSdkVersion **MINSDKVERSION**
+        targetSdkVersion **TARGETSDKVERSION**
+        ndk {
+            abiFilters **ABIFILTERS**
+        }
+        versionCode **VERSIONCODE**
+        versionName '**VERSIONNAME**'
+        consumerProguardFiles 'proguard-unity.txt'**USER_PROGUARD**
+    }
+    buildFeatures {
+        buildConfig = false
+    }
+
+    lintOptions {
+        abortOnError false
+        disable 'LintCustomCheck'
+    }
+    packagingOptions {
+        exclude '**/libc++_shared.so'
+        exclude 'META-INF/annotation.kotlin_module'
+    }
+
+    aaptOptions {
+        noCompress = **BUILTIN_NOCOMPRESS** + unityStreamingAssets.tokenize(', ')
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }**PACKAGING_OPTIONS**
+}**REPOSITORIES**
+**IL_CPP_BUILD_SETUP**
+**SOURCE_BUILD_SETUP**
+**EXTERNAL_SOURCES**
